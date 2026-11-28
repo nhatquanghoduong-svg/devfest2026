@@ -1,0 +1,12 @@
+cymbal_pets:
+  target: dev
+  outputs:
+    dev:
+      type: bigquery
+      method: oauth
+      project: silver-spark-516108-i6
+      dataset: cymbal_pets_analytics
+      location: US
+      threads: 4
+      timeout_seconds: 300
+      priority: interactive

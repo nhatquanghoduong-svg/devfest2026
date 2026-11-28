@@ -1,0 +1,74 @@
+version: 2
+
+models:
+  - name: fct_customer_orders
+    description: "Partitioned and clustered order-level fact table at strict 1-row-per-order_id grain, combining stg_orders, pre-aggregated stg_order_items totals, and deduplicated promo_events campaign metadata."
+    columns:
+      - name: order_id
+        description: "Primary key uniquely identifying each order (1-row-per-order grain enforced)."
+        data_tests:
+          - unique
+          - not_null
+      - name: customer_id
+        description: "Logical foreign key linking to Cloud SQL public.customers.customer_id (nullable for guest orders)."
+      - name: order_date
+        description: "Partitioning date when the order was placed."
+        data_tests:
+          - not_null
+      - name: order_type
+        description: "Normalized sales channel (Online, Offline, B2B-Wholesale)."
+        data_tests:
+          - not_null
+          - accepted_values:
+              values: ['Online', 'Offline', 'B2B-Wholesale']
+      - name: customer_segment
+        description: "Standardized customer segment (B2B vs B2C)."
+        data_tests:
+          - not_null
+          - accepted_values:
+              values: ['B2B', 'B2C']
+      - name: is_b2b_order
+        description: "Boolean flag separating B2B wholesale orders (TRUE) from B2C retail orders (FALSE)."
+        data_tests:
+          - not_null
+          - accepted_values:
+              values: [true, false]
+              quote: false
+      - name: payment_method
+        description: "Normalized payment method used for the order."
+        data_tests:
+          - not_null
+      - name: shipping_address_city
+        description: "Normalized shipping city (NULL if blank)."
+      - name: store_id
+        description: "Optional store identifier for offline retail orders."
+      - name: promo_code
+        description: "Normalized uppercase promo code applied to the order (NULL if not used)."
+      - name: promo_id
+        description: "Matched promotional campaign ID from deduplicated promo_events (NULL when no active promo applied)."
+      - name: promo_campaign_name
+        description: "Promotional campaign display name from promo_events."
+      - name: promo_discount_type
+        description: "Discount type from promo_events (e.g., percentage)."
+      - name: promo_discount_value
+        description: "Discount value from promo_events."
+      - name: promo_start_date
+        description: "Campaign start date from promo_events."
+      - name: promo_end_date
+        description: "Campaign end date from promo_events."
+      - name: promo_target_segment
+        description: "Target customer segment for the promotional campaign."
+      - name: promo_status
+        description: "Campaign lifecycle status from promo_events (e.g., active, completed)."
+      - name: item_line_count
+        description: "Number of line items included in the order."
+        data_tests:
+          - not_null
+      - name: total_units
+        description: "Total quantity of units purchased across all line items in the order."
+        data_tests:
+          - not_null
+      - name: order_total
+        description: "Total order revenue (sum of line_total_price after discounts)."
+        data_tests:
+          - not_null

@@ -1,0 +1,14 @@
+unit_tests:
+  - name: test_stg_orders_b2b_classification_and_cleaning
+    description: "Verifies is_b2b_order classification, string normalization, and deduplication in stg_orders."
+    model: stg_orders
+    given:
+      - input: source('cymbal_pets', 'orders')
+        rows:
+          - {order_id: 1001, customer_id: 500, order_date: '2025-01-10', order_type: ' Online ', payment_method: 'Credit Card ', shipping_address_city: '  ', store_id: null, promo_code: ' loyal10 '}
+          - {order_id: 1002, customer_id: 100001, order_date: '2025-01-12', order_type: 'B2B-Wholesale', payment_method: 'Invoice', shipping_address_city: 'Austin', store_id: null, promo_code: 'bigorder25'}
+          - {order_id: 1002, customer_id: 100001, order_date: '2025-01-12', order_type: 'B2B-Wholesale', payment_method: 'Invoice', shipping_address_city: 'Austin', store_id: null, promo_code: 'bigorder25'}
+    expect:
+      rows:
+        - {order_id: 1001, customer_id: 500, order_date: '2025-01-10', order_type: 'Online', customer_segment: 'B2C', is_b2b_order: false, payment_method: 'Credit Card', shipping_address_city: null, store_id: null, promo_code: 'LOYAL10'}
+        - {order_id: 1002, customer_id: 100001, order_date: '2025-01-12', order_type: 'B2B-Wholesale', customer_segment: 'B2B', is_b2b_order: true, payment_method: 'Invoice', shipping_address_city: 'Austin', store_id: null, promo_code: 'BIGORDER25'}

@@ -1,0 +1,41 @@
+version: 2
+
+sources:
+  - name: cymbal_pets
+    description: "Immutable upstream BigQuery tables for Cymbal Pets orders and line items."
+    database: silver-spark-516108-i6
+    schema: cymbal_pets
+    tables:
+      - name: orders
+        description: "Raw Cymbal Pets orders table in BigQuery."
+        columns:
+          - name: order_id
+            description: "Primary identifier for each order."
+          - name: customer_id
+            description: "Logical foreign key linking to Cloud SQL public.customers.customer_id."
+          - name: order_date
+            description: "Date the order was placed."
+          - name: order_type
+            description: "Sales channel / order classification (Online, Offline, B2B-Wholesale)."
+          - name: payment_method
+            description: "Payment method used for the order."
+          - name: shipping_address_city
+            description: "Destination shipping city."
+          - name: store_id
+            description: "Store identifier for in-store / offline orders."
+          - name: promo_code
+            description: "Optional promotional code applied to the order."
+
+      - name: order_items
+        description: "Raw Cymbal Pets order line items table in BigQuery."
+        columns:
+          - name: order_item_id
+            description: "Primary identifier for each order line item."
+          - name: order_id
+            description: "Foreign key referencing orders.order_id."
+          - name: product_id
+            description: "Logical foreign key referencing Cloud SQL public.products.product_id."
+          - name: quantity
+            description: "Number of units purchased for this line item."
+          - name: price
+            description: "Total line item price (unit_price * quantity) after applicable discounts."

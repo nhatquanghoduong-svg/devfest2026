@@ -1,0 +1,74 @@
+version: 2
+
+models:
+  - name: stg_orders
+    description: "Cleaned and deduplicated orders staging view with standardized is_b2b_order and customer_segment flags."
+    columns:
+      - name: order_id
+        description: "Unique order identifier."
+        data_tests:
+          - unique
+          - not_null
+      - name: customer_id
+        description: "Logical foreign key to Cloud SQL public.customers.customer_id (nullable for guest/unattributed orders)."
+      - name: order_date
+        description: "Date the order was placed."
+        data_tests:
+          - not_null
+      - name: order_type
+        description: "Normalized sales channel (Online, Offline, B2B-Wholesale)."
+        data_tests:
+          - not_null
+          - accepted_values:
+              values: ['Online', 'Offline', 'B2B-Wholesale']
+      - name: customer_segment
+        description: "Standardized customer segment derived from order_type (B2B vs B2C)."
+        data_tests:
+          - not_null
+          - accepted_values:
+              values: ['B2B', 'B2C']
+      - name: is_b2b_order
+        description: "Boolean flag identifying B2B wholesale orders (TRUE when order_type is B2B-Wholesale)."
+        data_tests:
+          - not_null
+          - accepted_values:
+              values: [true, false]
+              quote: false
+      - name: payment_method
+        description: "Normalized payment method."
+        data_tests:
+          - not_null
+      - name: shipping_address_city
+        description: "Trimmed shipping city (NULL if blank)."
+      - name: store_id
+        description: "Optional store identifier for offline retail orders."
+      - name: promo_code
+        description: "Uppercase trimmed promo code (NULL if blank)."
+
+  - name: stg_order_items
+    description: "Cleaned and deduplicated order line items staging view."
+    columns:
+      - name: order_item_id
+        description: "Unique order line item identifier."
+        data_tests:
+          - unique
+          - not_null
+      - name: order_id
+        description: "Foreign key referencing stg_orders.order_id."
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('stg_orders')
+              field: order_id
+      - name: product_id
+        description: "Logical foreign key referencing Cloud SQL public.products.product_id."
+        data_tests:
+          - not_null
+      - name: quantity
+        description: "Number of units purchased for this line item (strictly positive)."
+        data_tests:
+          - not_null
+      - name: line_total_price
+        description: "Total line item price after applicable discounts (non-negative)."
+        data_tests:
+          - not_null

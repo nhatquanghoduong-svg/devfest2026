@@ -1,0 +1,74 @@
+metrics:
+  - name: retail_revenue
+    description: "Total net revenue from B2C retail orders (excludes B2B wholesale orders)."
+    label: "Retail Revenue"
+    type: simple
+    type_params:
+      measure: order_revenue
+    filter: |
+      {{ Dimension('order_id__is_b2b_order') }} = FALSE
+
+  - name: retail_order_count
+    description: "Total number of B2C retail orders (excludes B2B wholesale orders)."
+    label: "Retail Order Count"
+    type: simple
+    type_params:
+      measure: order_count
+    filter: |
+      {{ Dimension('order_id__is_b2b_order') }} = FALSE
+
+  - name: retail_aov
+    description: "Standardized Retail Average Order Value (B2C retail revenue divided by B2C retail order count, excluding B2B wholesale orders)."
+    label: "Retail AOV"
+    type: ratio
+    type_params:
+      numerator: retail_revenue
+      denominator: retail_order_count
+
+  - name: b2b_revenue
+    description: "Total net revenue from B2B wholesale orders."
+    label: "B2B Wholesale Revenue"
+    type: simple
+    type_params:
+      measure: order_revenue
+    filter: |
+      {{ Dimension('order_id__is_b2b_order') }} = TRUE
+
+  - name: b2b_order_count
+    description: "Total number of B2B wholesale orders."
+    label: "B2B Wholesale Order Count"
+    type: simple
+    type_params:
+      measure: order_count
+    filter: |
+      {{ Dimension('order_id__is_b2b_order') }} = TRUE
+
+  - name: b2b_aov
+    description: "B2B Wholesale Average Order Value (B2B revenue divided by B2B order count)."
+    label: "B2B Wholesale AOV"
+    type: ratio
+    type_params:
+      numerator: b2b_revenue
+      denominator: b2b_order_count
+
+  - name: overall_revenue
+    description: "Total net revenue across all channels (B2C retail + B2B wholesale)."
+    label: "Overall Revenue"
+    type: simple
+    type_params:
+      measure: order_revenue
+
+  - name: overall_order_count
+    description: "Total order count across all channels (B2C retail + B2B wholesale)."
+    label: "Overall Order Count"
+    type: simple
+    type_params:
+      measure: order_count
+
+  - name: overall_aov
+    description: "Blended Average Order Value across all channels (B2C retail + B2B wholesale)."
+    label: "Overall AOV"
+    type: ratio
+    type_params:
+      numerator: overall_revenue
+      denominator: overall_order_count

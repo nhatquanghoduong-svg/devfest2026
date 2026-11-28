@@ -1,0 +1,46 @@
+semantic_models:
+  - name: customer_orders
+    description: "Semantic model over fct_customer_orders providing governed retail (B2C) and wholesale (B2B) order metrics."
+    model: ref('fct_customer_orders')
+    defaults:
+      agg_time_dimension: order_date
+
+    entities:
+      - name: order_id
+        type: primary
+      - name: customer_id
+        type: foreign
+      - name: store_id
+        type: foreign
+
+    dimensions:
+      - name: order_date
+        type: time
+        type_params:
+          time_granularity: day
+      - name: is_b2b_order
+        type: categorical
+      - name: customer_segment
+        type: categorical
+      - name: order_type
+        type: categorical
+      - name: payment_method
+        type: categorical
+      - name: promo_code
+        type: categorical
+      - name: shipping_address_city
+        type: categorical
+
+    measures:
+      - name: order_revenue
+        description: "Sum of net order totals across orders."
+        agg: sum
+        expr: order_total
+      - name: order_count
+        description: "Count of orders."
+        agg: count
+        expr: order_id
+      - name: units_sold
+        description: "Total units sold across orders."
+        agg: sum
+        expr: total_units

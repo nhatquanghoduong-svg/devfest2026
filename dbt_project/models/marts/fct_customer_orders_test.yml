@@ -1,0 +1,21 @@
+unit_tests:
+  - name: test_fct_customer_orders_aggregation_and_promo_enrichment
+    description: "Verifies early line-item aggregation, deduplicated promo_events enrichment, and B2B flag propagation in fct_customer_orders."
+    model: fct_customer_orders
+    overrides:
+      macros:
+        is_incremental: false
+    given:
+      - input: ref('stg_orders')
+        rows:
+          - {order_id: 2001, customer_id: 101, order_date: '2025-01-15', order_type: 'Online', customer_segment: 'B2C', is_b2b_order: false, payment_method: 'Credit Card', shipping_address_city: 'Seattle', store_id: null, promo_code: null}
+          - {order_id: 2002, customer_id: 100001, order_date: '2025-01-15', order_type: 'B2B-Wholesale', customer_segment: 'B2B', is_b2b_order: true, payment_method: 'Invoice', shipping_address_city: 'Austin', store_id: null, promo_code: 'BIGORDER25'}
+      - input: ref('stg_order_items')
+        rows:
+          - {order_item_id: 1, order_id: 2001, product_id: 10, quantity: 2, line_total_price: 50.00}
+          - {order_item_id: 2, order_id: 2001, product_id: 11, quantity: 1, line_total_price: 25.50}
+          - {order_item_id: 3, order_id: 2002, product_id: 12, quantity: 5, line_total_price: 120.00}
+    expect:
+      rows:
+        - {order_id: 2001, customer_id: 101, order_date: '2025-01-15', order_type: 'Online', customer_segment: 'B2C', is_b2b_order: false, payment_method: 'Credit Card', shipping_address_city: 'Seattle', store_id: null, promo_code: null, promo_id: null, promo_campaign_name: null, promo_discount_type: null, promo_discount_value: null, promo_start_date: null, promo_end_date: null, promo_target_segment: null, promo_status: null, item_line_count: 2, total_units: 3, order_total: 75.50}
+        - {order_id: 2002, customer_id: 100001, order_date: '2025-01-15', order_type: 'B2B-Wholesale', customer_segment: 'B2B', is_b2b_order: true, payment_method: 'Invoice', shipping_address_city: 'Austin', store_id: null, promo_code: 'BIGORDER25', promo_id: 'PROMO-B2BWHOLESALE', promo_campaign_name: 'B2B Wholesale Push', promo_discount_type: 'percentage', promo_discount_value: 25.0, promo_start_date: '2025-01-01', promo_end_date: '2025-01-31', promo_target_segment: 'B2B', promo_status: 'active', item_line_count: 1, total_units: 5, order_total: 120.00}
