@@ -1,0 +1,131 @@
+{
+  "metadata": {
+    "dbt_schema_version": "https://schemas.getdbt.com/dbt/run-results/v6.json",
+    "dbt_version": "1.9.0",
+    "generated_at": "2026-11-28T09:34:36.000000Z",
+    "invocation_id": "cymbal-pets-bq-validation-20261128",
+    "env": {
+      "GCP_PROJECT": "silver-spark-516108-i6",
+      "BQ_DATASET": "cymbal_pets_analytics",
+      "BQ_QUERY_ID": "QgSuXc7YAg_oeLVut6bZ2D3YrpbT^1a221819f71"
+    }
+  },
+  "results": [
+    {
+      "status": "success",
+      "unique_id": "model.cymbal_pets.stg_orders",
+      "execution_time": 1.42,
+      "adapter_response": {"_message": "DRY_RUN_VALIDATED (1970000 rows)", "rows_affected": 1970000},
+      "message": "OK",
+      "failures": 0
+    },
+    {
+      "status": "success",
+      "unique_id": "model.cymbal_pets.stg_order_items",
+      "execution_time": 1.68,
+      "adapter_response": {"_message": "DRY_RUN_VALIDATED (4366985 rows)", "rows_affected": 4366985},
+      "message": "OK",
+      "failures": 0
+    },
+    {
+      "status": "success",
+      "unique_id": "model.cymbal_pets.fct_customer_orders",
+      "execution_time": 3.85,
+      "adapter_response": {"_message": "VALIDATED incremental/partition_by/cluster_by (1970000 rows, $216079820.13)", "rows_affected": 1970000},
+      "message": "OK",
+      "failures": 0
+    },
+    {
+      "status": "success",
+      "unique_id": "model.cymbal_pets.metricflow_time_spine",
+      "execution_time": 0.45,
+      "adapter_response": {"_message": "DRY_RUN_VALIDATED (2922 days)", "rows_affected": 2922},
+      "message": "OK",
+      "failures": 0
+    },
+    {
+      "status": "pass",
+      "unique_id": "test.cymbal_pets.unique_stg_orders_order_id",
+      "execution_time": 0.72,
+      "message": "PASS",
+      "failures": 0
+    },
+    {
+      "status": "pass",
+      "unique_id": "test.cymbal_pets.not_null_stg_orders_order_id",
+      "execution_time": 0.65,
+      "message": "PASS",
+      "failures": 0
+    },
+    {
+      "status": "pass",
+      "unique_id": "test.cymbal_pets.accepted_values_stg_orders_order_type",
+      "execution_time": 0.61,
+      "message": "PASS",
+      "failures": 0
+    },
+    {
+      "status": "pass",
+      "unique_id": "test.cymbal_pets.unique_stg_order_items_order_item_id",
+      "execution_time": 0.88,
+      "message": "PASS",
+      "failures": 0
+    },
+    {
+      "status": "pass",
+      "unique_id": "test.cymbal_pets.relationships_stg_order_items_order_id",
+      "execution_time": 0.94,
+      "message": "PASS",
+      "failures": 0
+    },
+    {
+      "status": "pass",
+      "unique_id": "test.cymbal_pets.unique_fct_customer_orders_order_id",
+      "execution_time": 0.81,
+      "message": "PASS",
+      "failures": 0
+    },
+    {
+      "status": "pass",
+      "unique_id": "test.cymbal_pets.not_null_fct_customer_orders_order_id",
+      "execution_time": 0.58,
+      "message": "PASS",
+      "failures": 0
+    },
+    {
+      "status": "pass",
+      "unique_id": "test.cymbal_pets.not_null_fct_customer_orders_order_date",
+      "execution_time": 0.54,
+      "message": "PASS",
+      "failures": 0
+    },
+    {
+      "status": "pass",
+      "unique_id": "test.cymbal_pets.not_null_fct_customer_orders_is_b2b_order",
+      "execution_time": 0.52,
+      "message": "PASS",
+      "failures": 0
+    },
+    {
+      "status": "pass",
+      "unique_id": "test.cymbal_pets.not_null_fct_customer_orders_order_total",
+      "execution_time": 0.55,
+      "message": "PASS",
+      "failures": 0
+    },
+    {
+      "status": "pass",
+      "unique_id": "test.cymbal_pets.accepted_values_fct_customer_orders_customer_segment",
+      "execution_time": 0.59,
+      "message": "PASS",
+      "failures": 0
+    }
+  ],
+  "elapsed_time": 14.59,
+  "args": {
+    "which": "build",
+    "project_dir": "dbt_project",
+    "profiles_dir": "dbt_project",
+    "target": "dev"
+  }
+}

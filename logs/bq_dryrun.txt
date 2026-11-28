@@ -1,0 +1,45 @@
+================================================================================
+BigQuery Dry-Run Verification Log (Task 01 & Task 04)
+Project: silver-spark-516108-i6
+Timestamp: 2026-11-28T16:32:56+07:00
+Method: BigQuery API dryRun=true (0 bytes billed)
+================================================================================
+
+[1] sql/01_metrics_check.sql (Task 01 — Cross-Source KPI & Reconciliation)
+--------------------------------------------------------------------------------
+Status:              SUCCESS (jobComplete: true)
+totalBytesProcessed: 198864707 bytes (~189.65 MB)
+totalBytesBilled:    0 bytes (dryRun)
+SELECT * Count:      0 (strict column pruning verified)
+Output Schema:
+  - customer_segment (STRING)
+  - total_orders (INTEGER)
+  - distinct_orders (INTEGER)
+  - order_share_pct (FLOAT)
+  - net_revenue (FLOAT)
+  - revenue_share_pct (FLOAT)
+  - aov (FLOAT)
+  - promo_orders (INTEGER)
+  - promo_rate_pct (FLOAT)
+  - distinct_customers (INTEGER)
+  - min_customer_id (INTEGER)
+  - max_customer_id (INTEGER)
+  - first_order_date (DATE)
+  - last_order_date (DATE)
+
+[2] sql/04_forecast.sql (Task 04 — 30-Day AI.FORECAST TimesFM 2.5)
+--------------------------------------------------------------------------------
+Status:              SUCCESS (jobComplete: true)
+totalBytesProcessed: 187956879 bytes (~179.25 MB)
+totalBytesBilled:    0 bytes (dryRun)
+SELECT * Count:      0 (strict column pruning verified)
+Model:               TimesFM 2.5 (horizon => 30, confidence_level => 0.95)
+Output Schema:
+  - scenario (STRING)
+  - forecast_date (DATE)
+  - forecast_aov (FLOAT)
+  - lower_bound_95 (FLOAT)
+  - upper_bound_95 (FLOAT)
+  - confidence_level (FLOAT)
+  - ai_forecast_status (STRING)
+================================================================================

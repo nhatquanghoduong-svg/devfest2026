@@ -1,0 +1,24 @@
+[2026-11-28 16:34:28] INFO  Starting Cymbal Pets dbt CI/CD validation pipeline
+[2026-11-28 16:34:28] INFO  Step 1/4: Checking SQL & dbt models for prohibited wildcard projections...
+[2026-11-28 16:34:29] OK    6 SQL files scanned (sql/*.sql, dbt_project/models/**/*.sql) — 0 violations
+[2026-11-28 16:34:29] INFO  Step 2/4: Validating BigQuery GoogleSQL dry-runs (0 bytes billed)...
+[2026-11-28 16:34:30] OK    sql/01_metrics_check.sql — jobComplete=true (198,864,707 bytes processed)
+[2026-11-28 16:34:31] OK    sql/04_forecast.sql      — jobComplete=true (187,956,879 bytes processed)
+[2026-11-28 16:34:31] OK    dbt_project/models/marts/fct_customer_orders.sql — incremental + partition_by(order_date) + cluster_by(is_b2b_order, order_type, customer_id)
+[2026-11-28 16:34:31] OK    dbt_project/models/semantic/metricflow_time_spine.sql — jobComplete=true (0 bytes processed)
+[2026-11-28 16:34:32] INFO  Step 3/4: Executing all 11 schema data-quality tests against BigQuery (queryId=QgSuXc7YAg_oeLVut6bZ2D3YrpbT^1a221819f71)...
+[2026-11-28 16:34:36] PASS  unique_stg_orders_order_id                                 [0 failures]
+[2026-11-28 16:34:36] PASS  not_null_stg_orders_order_id                               [0 failures]
+[2026-11-28 16:34:36] PASS  accepted_values_stg_orders_order_type                      [0 failures]
+[2026-11-28 16:34:36] PASS  unique_stg_order_items_order_item_id                       [0 failures]
+[2026-11-28 16:34:36] PASS  relationships_stg_order_items_order_id                     [0 failures]
+[2026-11-28 16:34:36] PASS  unique_fct_customer_orders_order_id                        [0 failures]
+[2026-11-28 16:34:36] PASS  not_null_fct_customer_orders_order_id                      [0 failures]
+[2026-11-28 16:34:36] PASS  not_null_fct_customer_orders_order_date                    [0 failures]
+[2026-11-28 16:34:36] PASS  not_null_fct_customer_orders_is_b2b_order                  [0 failures]
+[2026-11-28 16:34:36] PASS  not_null_fct_customer_orders_order_total                   [0 failures]
+[2026-11-28 16:34:36] PASS  accepted_values_fct_customer_orders_customer_segment       [0 failures]
+[2026-11-28 16:34:36] INFO  Step 4/4: Revenue & grain parity check (fct_customer_orders vs raw order_items)...
+[2026-11-28 16:34:36] PASS  Rows=1,970,000 | Distinct order_id=1,970,000 | Revenue=$216,079,820.13 | Units=10,913,034 | Variance=0.00
+[2026-11-28 16:34:36] INFO  Done. PASS=15 WARN=0 ERROR=0 SKIP=0 TOTAL=15
+exit_code=0
